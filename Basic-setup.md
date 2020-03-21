@@ -80,10 +80,9 @@ sudo virt-builder ubuntu-18.04 -o n2.qcow2 \
 --run-command "mv /tmp/resolv.conf /etc/resolv.conf" \
 --run-command "mv /tmp/hosts /etc/hosts" \
 --run-command "mv /tmp/01-netcfg.yaml /etc/netplan/01-netcfg.yaml" \
---run-command "sudo useradd -s /bin/bash -d /opt/stack -m stack" \
---run-command 'echo "stack ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/stack' \
---run-command "sudo useradd -s /bin/bash -p osm -m osm" \
---run-command "echo osm | passwd osm –stdin" \
---run-command 'echo "osm ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/osm'
+--run-command "useradd -s /bin/bash -d /opt/stack -m stack" \
+--run-command 'echo "stack ALL=(ALL) NOPASSWD: ALL" | tee /etc/sudoers.d/stack' \
+--run-command "useradd -s /bin/bash -p osm -m osm" \
+--run-command 'echo "osm ALL=(ALL) NOPASSWD: ALL" | tee /etc/sudoers.d/osm'
 ```
 
