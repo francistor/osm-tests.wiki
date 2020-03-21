@@ -128,9 +128,7 @@ cd ~/devops/installers/
 ./full_install_osm.sh -o k8s_monitor -D $HOME/devops
 ```
 
-### Install the Openstack virtual machine
-
-## Create the OSM virtual machine (n2)
+## Install the Openstack virtual machine
 
 ```
 sudo virt-builder ubuntu-18.04 -o n3.qcow2 \
