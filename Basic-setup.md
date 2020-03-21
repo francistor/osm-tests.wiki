@@ -87,7 +87,7 @@ sudo virt-builder ubuntu-18.04 -o n2.qcow2 \
 --run-command "echo \"nameserver 8.8.8.8\" > /etc/resolv.conf" \
 --run-command "apt install -y git" 
 ```
-Lauch the virtual machine
+Launch the virtual machine
 
 ```
 virt-install \
@@ -108,6 +108,7 @@ virt-install \
 Do the initial setup
 
 ```
+# For some reason this does not work above
 ssh root@n2 "echo \"nameserver 8.8.8.8\" > /etc/resolv.conf"
 ssh-copy-id osm@n2
 ```
@@ -119,6 +120,7 @@ wget https://osm-download.etsi.org/ftp/osm-7.0-seven/install_osm.sh
 chmod +x install_osm.sh
 ./install_osm.sh -c k8s 2>&1 | tee osm_install_log.txt
 
+# Install monitoring
 git clone "https://osm.etsi.org/gerrit/osm/devops
 cd ~/devops/
 git pull "https://osm.etsi.org/gerrit/osm/devops" refs/changes/72/8372/10
@@ -126,4 +128,62 @@ cd ~/devops/installers/
 ./full_install_osm.sh -o k8s_monitor -D $HOME/devops
 ```
 
+### Install the Openstack virtual machine
 
+## Create the OSM virtual machine (n2)
+
+```
+sudo virt-builder ubuntu-18.04 -o n3.qcow2 \
+--format qcow2 \
+--hostname n3 \
+--root-password password:root \
+--edit '/etc/default/keyboard: s/^XKBLAYOUT=.*/XKBLAYOUT="es"/' \
+--run-command "systemctl disable systemd-resolved" \
+--run-command "systemctl stop systemd-resolved" \
+--upload $HOME/osm-tests/img_gen/hosts.txt:/tmp/hosts \
+--upload $HOME/osm-tests/img_gen/01-netcfg.yaml.n3:/tmp/01-netcfg.yaml \
+--run-command "mv /tmp/hosts /etc/hosts" \
+--run-command "mv /tmp/01-netcfg.yaml /etc/netplan/01-netcfg.yaml" \
+--run-command "useradd -s /bin/bash -d /opt/stack -m stack" \
+--run-command 'echo "stack ALL=(ALL) NOPASSWD: ALL" | tee /etc/sudoers.d/stack' \
+--run-command "useradd -s /bin/bash -p osm -m osm" \
+--run-command 'echo "osm ALL=(ALL) NOPASSWD: ALL" | tee /etc/sudoers.d/osm' \
+--run-command "ssh-keygen -A" \
+--edit '/etc/ssh/sshd_config: s/#PermitRootLogin.*/PermitRootLogin yes/' \
+--run-command "rm /etc/resolv.conf" \
+--run-command "echo \"nameserver 8.8.8.8\" > /etc/resolv.conf" \
+--run-command "apt install -y git" 
+```
+Launch the virtual machine
+
+```
+virt-install \
+--noautoconsole \
+--connect=qemu:///system \
+--import \
+--name=n3-new \
+--ram=5000 \
+--vcpus=2 \
+--arch=x86_64 \
+--os-type=linux \
+--os-variant=ubuntu18.04 \
+--virt-type kvm \
+--disk path=n2.qcow2,format=qcow2,bus=virtio \
+--network network=default,model=virtio \
+--graphics vnc,keymap=local
+```
+Do the initial setup
+
+```
+ssh root@n3 "echo \"nameserver 8.8.8.8\" > /etc/resolv.conf"
+ssh-copy-id stack@n3
+
+# Install devstack 
+ssh stack@n3 git clone https://opendev.org/openstack/devstack
+scp $HOME/osm-tests/img_gen/local.conf stack@n3:./devstack
+```
+Install devstack in n3 **using the console**, otherwise the connection will be lost
+```
+cd devstack
+./stack.sh
+```
