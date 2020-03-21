@@ -73,16 +73,51 @@ sudo virt-builder ubuntu-18.04 -o n2.qcow2 \
 --edit '/etc/default/keyboard: s/^XKBLAYOUT=.*/XKBLAYOUT="es"/' \
 --run-command "systemctl disable systemd-resolved" \
 --run-command "systemctl stop systemd-resolved" \
---run-command "rm /etc/resolv.conf" \
---upload $HOME/osm-tests/img_gen/resolv.conf:/tmp/resolv.conf \
 --upload $HOME/osm-tests/img_gen/hosts.txt:/tmp/hosts \
 --upload $HOME/osm-tests/img_gen/01-netcfg.yaml.n2:/tmp/01-netcfg.yaml \
---run-command "mv /tmp/resolv.conf /etc/resolv.conf" \
 --run-command "mv /tmp/hosts /etc/hosts" \
 --run-command "mv /tmp/01-netcfg.yaml /etc/netplan/01-netcfg.yaml" \
 --run-command "useradd -s /bin/bash -d /opt/stack -m stack" \
 --run-command 'echo "stack ALL=(ALL) NOPASSWD: ALL" | tee /etc/sudoers.d/stack' \
 --run-command "useradd -s /bin/bash -p osm -m osm" \
---run-command 'echo "osm ALL=(ALL) NOPASSWD: ALL" | tee /etc/sudoers.d/osm'
+--run-command 'echo "osm ALL=(ALL) NOPASSWD: ALL" | tee /etc/sudoers.d/osm' \
+--run-command "ssh-keygen -A" \
+--edit '/etc/ssh/sshd_config: s/#PermitRootLogin.*/PermitRootLogin yes/' \
+--run-command "rm /etc/resolv.conf" \
+--run-command "echo \"nameserver 8.8.8.8\" > /etc/resolv.conf" \
+--run-command "apt install -y git" 
 ```
+Lauch the virtual machine
+
+```
+virt-install \
+--noautoconsole \
+--connect=qemu:///system \
+--import \
+--name=n2-new \
+--ram=5000 \
+--vcpus=2 \
+--arch=x86_64 \
+--os-type=linux \
+--os-variant=ubuntu18.04 \
+--virt-type kvm \
+--disk path=n2.qcow2,format=qcow2,bus=virtio \
+--network network=default,model=virtio \
+--graphics vnc,keymap=local
+```
+Do the initial setup
+
+```
+ssh root@n2 "echo \"nameserver 8.8.8.8\" > /etc/resolv.conf"
+ssh-copy-id osm@n2
+```
+
+Install osm in n2
+
+```
+wget https://osm-download.etsi.org/ftp/osm-7.0-seven/install_osm.sh
+chmod +x install_osm.sh
+./install_osm.sh -c k8s 2>&1 | tee osm_install_log.txt
+```
+
 
