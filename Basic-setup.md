@@ -118,6 +118,12 @@ Install osm in n2
 wget https://osm-download.etsi.org/ftp/osm-7.0-seven/install_osm.sh
 chmod +x install_osm.sh
 ./install_osm.sh -c k8s 2>&1 | tee osm_install_log.txt
+
+git clone "https://osm.etsi.org/gerrit/osm/devops
+cd ~/devops/
+git pull "https://osm.etsi.org/gerrit/osm/devops" refs/changes/72/8372/10
+cd ~/devops/installers/
+./full_install_osm.sh -o k8s_monitor -D $HOME/devops
 ```
 
 
