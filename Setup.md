@@ -27,3 +27,28 @@ Execute
 
 `sudo systemctl stop systemd-resolved`
 
+### Configure the virsh network
+
+The DHCP service will be disabled in the host using
+
+`virsh`
+
+`net-destroy default`
+
+`net-edit default`
+
+remove the `<dhcp></dhcp>` tags
+
+`net-start default`
+
+I have to restart the computer for this to take effect. TODO: Find a less intrusive way. Restarting virsh service should be enough.
+
+Insert the following lines in /etc/hosts. The same will be done later in the created virtual machines.
+
+`192.168.122.201 n1`
+
+`192.168.122.202 n2`
+
+`192.168.122.202 n3`
+
+
