@@ -65,4 +65,25 @@ Make the current user member of kvm
 
 ## Create the OSM virtual machine (n2)
 
+```
+sudo virt-builder ubuntu-18.04 -o n2.qcow2 \
+--format qcow2 \
+--hostname n2 \
+--root-password password:root \
+--edit '/etc/default/keyboard: s/^XKBLAYOUT=.*/XKBLAYOUT="es"/' \
+--run-command "systemctl disable systemd-resolved" \
+--run-command "systemctl stop systemd-resolved" \
+--run-command "rm /etc/resolv.conf" \
+--upload $HOME/osm-tests/img_gen/resolv.conf:/tmp/resolv.conf \
+--upload $HOME/osm-tests/img_gen/hosts.txt:/tmp/hosts \
+--upload $HOME/osm-tests/img_gen/01-netcfg.yaml.n2:/tmp/01-netcfg.yaml \
+--run-command "mv /tmp/resolv.conf /etc/resolv.conf" \
+--run-command "mv /tmp/hosts /etc/hosts" \
+--run-command "mv /tmp/01-netcfg.yaml /etc/netplan/01-netcfg.yaml" \
+--run-command "sudo useradd -s /bin/bash -d /opt/stack -m stack" \
+--run-command 'echo "stack ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/stack' \
+--run-command "sudo useradd -s /bin/bash -p osm -m osm" \
+--run-command "echo osm | passwd osm –stdin" \
+--run-command 'echo "osm ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/osm'
+```
 
