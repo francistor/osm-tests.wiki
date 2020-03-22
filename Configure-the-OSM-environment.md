@@ -56,7 +56,7 @@ openstack quota set --instances 100 $(openstack project show -f value -c id test
 # Update the quota for the number of CPU
 openstack quota set --cores 100 $(openstack project show -f value -c id test-project)
 
-Create an specific security group with custom rules
+# Create an specific security group with custom rules
 openstack security group create my_security_group
 sec_group=$(openstack security group list|grep my_security_group|cut -d " " -f 2)
 openstack security group rule create --protocol icmp --remote-ip 0.0.0.0/0 $sec_group
