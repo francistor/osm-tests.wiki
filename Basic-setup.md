@@ -63,12 +63,13 @@ Make the current user member of kvm
 
 `sudo adduser $(whoami) kvm`
 
-## Create the OSM virtual machine (n2)
+## OSM virtual machine (n2)
 
 ```
 sudo virt-builder ubuntu-18.04 -o n2.qcow2 \
 --format qcow2 \
 --hostname n2 \
+--size 20G \
 --root-password password:root \
 --edit '/etc/default/keyboard: s/^XKBLAYOUT=.*/XKBLAYOUT="es"/' \
 --run-command "systemctl disable systemd-resolved" \
@@ -84,8 +85,8 @@ sudo virt-builder ubuntu-18.04 -o n2.qcow2 \
 --run-command "ssh-keygen -A" \
 --edit '/etc/ssh/sshd_config: s/#PermitRootLogin.*/PermitRootLogin yes/' \
 --run-command "rm /etc/resolv.conf" \
---run-command "echo \"nameserver 8.8.8.8\" > /etc/resolv.conf" \
---run-command "apt install -y git" 
+--run-command "echo nameserver 8.8.8.8 > /etc/resolv.conf" \
+--run-command "apt-get -y update && apt install -y git"
 ```
 Launch the virtual machine
 
@@ -109,7 +110,8 @@ Do the initial setup
 
 ```
 # For some reason this does not work above
-ssh root@n2 "echo \"nameserver 8.8.8.8\" > /etc/resolv.conf"
+ssh root@n2 'rm /etc/resolv.conf && echo nameserver 8.8.8.8 > /etc/resolv.conf'
+ssh root@n3 'passwd osm'
 ssh-copy-id osm@n2
 ```
 
@@ -133,12 +135,13 @@ cd ~/devops/installers/
 
 ```
 
-## Install the Openstack virtual machine
+## Openstack virtual machine (n3)
 
 ```
 sudo virt-builder ubuntu-18.04 -o n3.qcow2 \
 --format qcow2 \
 --hostname n3 \
+--size 30G \
 --root-password password:root \
 --edit '/etc/default/keyboard: s/^XKBLAYOUT=.*/XKBLAYOUT="es"/' \
 --run-command "systemctl disable systemd-resolved" \
@@ -154,8 +157,8 @@ sudo virt-builder ubuntu-18.04 -o n3.qcow2 \
 --run-command "ssh-keygen -A" \
 --edit '/etc/ssh/sshd_config: s/#PermitRootLogin.*/PermitRootLogin yes/' \
 --run-command "rm /etc/resolv.conf" \
---run-command "echo \"nameserver 8.8.8.8\" > /etc/resolv.conf" \
---run-command "apt install -y git" 
+--run-command "echo nameserver 8.8.8.8 > /etc/resolv.conf" \
+--run-command "apt-get -y update && apt install -y git" 
 ```
 Launch the virtual machine
 
@@ -171,21 +174,22 @@ virt-install \
 --os-type=linux \
 --os-variant=ubuntu18.04 \
 --virt-type kvm \
---disk path=n2.qcow2,format=qcow2,bus=virtio \
+--disk path=n3.qcow2,format=qcow2,bus=virtio \
 --network network=default,model=virtio \
 --graphics vnc,keymap=local
 ```
 Do the initial setup
 
 ```
-ssh root@n3 "echo \"nameserver 8.8.8.8\" > /etc/resolv.conf"
+ssh root@n3 'rm /etc/resolv.conf && echo nameserver 8.8.8.8 > /etc/resolv.conf'
+ssh root@n3 passwd stack
 ssh-copy-id stack@n3
 
 # Install devstack 
 ssh stack@n3 git clone https://opendev.org/openstack/devstack
 scp $HOME/osm-tests/img_gen/local.conf stack@n3:./devstack
 ```
-Install devstack in n3 **using the console**, otherwise the connection will be lost
+Install devstack in n3 **using the console**, otherwise the connection will be lost. Usually it is necesary to reboot first. Login using "stack" user.
 ```
 cd devstack
 ./stack.sh
