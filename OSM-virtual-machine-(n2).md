@@ -1,4 +1,4 @@
-## OSM virtual machine (n2)
+Create the virtual machine
 
 ```
 sudo virt-builder ubuntu-18.04 -o n2.qcow2 \
