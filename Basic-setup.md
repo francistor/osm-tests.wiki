@@ -126,6 +126,11 @@ cd ~/devops/
 git pull "https://osm.etsi.org/gerrit/osm/devops" refs/changes/72/8372/10
 cd ~/devops/installers/
 ./full_install_osm.sh -o k8s_monitor -D $HOME/devops
+
+# Disable swap permanently by editing the /etc/fstab file, and adding a comment before the line that refers the swap
+
+# /swap.img	none	swap	sw	0	0
+
 ```
 
 ## Install the Openstack virtual machine
