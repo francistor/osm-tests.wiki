@@ -92,4 +92,8 @@ ssh cirros@$server_ip_addr
 
 Delete the server
 
+## Configure the vim target in OSM
 
+```
+osm vim-create --name devstack-vim --user test-user --password test --auth_url http://192.168.122.203/identity/v3 --tenant test-project --account_type openstack --config='{security_groups: my_security_group, management_network_name: external}'
+```
