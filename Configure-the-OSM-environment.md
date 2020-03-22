@@ -2,7 +2,7 @@
 
 Access the Openstack dashboard in `http://n3` from the host machine
 
-Download the .rc file for "admin" and save it in the home directory in n2 as `openstack-admin.rc`, but comment the line 
+Download the .rc file for "admin" and save it in the home directory in n2 as `admin-devstack.rc`, but comment the line 
 
 `# OS_REGION_NAME=`
 
@@ -36,7 +36,7 @@ openstack role add --project test-project --user test-user admin
 ```
 Access the Openstack dashboard in `http://n3` from the host machine, now using the test user credentials `test-user:test`
 
-Download the .rc file for "test-user" and save it in the home directory in n2 as `openstack-test.rc`, but comment the line 
+Download the .rc file for "test-user" and save it in the home directory in n2 as `test-devstack.rc`, but comment the line 
 
 `# OS_REGION_NAME=`
 
@@ -54,3 +54,33 @@ sec_group=$(openstack security group list|grep my_security_group|cut -d " " -f 2
 openstack security group rule create --protocol icmp --remote-ip 0.0.0.0/0 $sec_group
 openstack security group rule create --protocol tcp --remote-ip 0.0.0.0/0 --dst-port 22 $sec_group
 ```
+
+And this is done by the osm-test/scripts/upload_images.sh
+
+```
+curl -L -o $HOME/bionic-server-cloudimg-amd64.img http://cloud-images.ubuntu.com/bionic/current/bionic-server-cloudimg-amd64.img
+curl -L -o $HOME/cirros-0.4.0-x86_64-disk.img http://download.cirros-cloud.net/0.4.0/cirros-0.4.0-x86_64-disk.img
+
+
+openstack image create --shared --disk-format qcow2 --container-format bare --file $HOME/bionic-server-cloudimg-amd64.img bionic-cloud
+openstack image create --shared --disk-format qcow2 --container-format bare --file $HOME/cirros-0.4.0-x86_64-disk.img cirros_with_pw
+```
+
+## Verify the setup
+
+Spin a server connected to the “external” network.
+
+```
+network_id=$(openstack network list|grep external|cut -d " " -f 2)
+openstack server create --security-group my_security_group --image cirros_with_pw --nic net-id=$network_id --flavor m1.tiny test-server
+```
+
+Check that the server is accessible.
+
+```
+server_ip_addr=$(openstack server list|grep test-server|cut -d " " -f 8|cut -d "=" -f 2)
+ssh cirros@$server_ip_addr
+```
+Delete the server
+
+
