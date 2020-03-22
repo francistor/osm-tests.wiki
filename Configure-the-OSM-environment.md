@@ -75,12 +75,13 @@ network_id=$(openstack network list|grep external|cut -d " " -f 2)
 openstack server create --security-group my_security_group --image cirros_with_pw --nic net-id=$network_id --flavor m1.tiny test-server
 ```
 
-Check that the server is accessible.
+## Check that the server is accessible.
 
 ```
 server_ip_addr=$(openstack server list|grep test-server|cut -d " " -f 8|cut -d "=" -f 2)
 ssh cirros@$server_ip_addr
 ```
+
 Delete the server
 
 
