@@ -6,7 +6,7 @@ Download the .rc file for "admin" and save it in the home directory in n2 as `op
 
 `# OS_REGION_NAME=`
 
-# Install the Openstack client
+## Install the Openstack client
 
 sudo apt-get install python-openstackclient
 
