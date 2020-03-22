@@ -40,6 +40,14 @@ Download the .rc file for "test-user" and save it in the home directory in n2 as
 
 `# OS_REGION_NAME=`
 
+Create a file called test-osm.rc in the $HOME directory, with the following contents
+
+```
+export OSM_USER=test-user
+export OSM_PASSWORD=test
+export OSM_PROJECT=test-project
+```
+
 This is done by the `osm-test/scripts/devstack-setup-test.sh`
 
 ```
