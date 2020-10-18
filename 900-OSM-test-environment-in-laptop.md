@@ -60,7 +60,7 @@ Change the GUID and set the <ip address= > to 192.168.130.0 with mask 255.255.25
 Then, create the new network
 
 ```
-virsh net-define openstackvms.xml
+virsh net-define provider-net.xml
 virsh net-start provider-net
 virsh net-autostart provider-net
 ```
