@@ -149,3 +149,21 @@ Q_FLOATING_ALLOCATION_POOL=start=192.168.130.210,end=192.168.130.254
 enable_plugin ceilometer https://git.openstack.org/openstack/ceilometer.git stable/ussuri
 CEILOMETER_BACKEND=gnocchi
 ```
+
+Reboot the virtual machine
+
+After rebooting `br-ex` will not have the 192.168.130.2 address
+
+Create an /etc/rc.local file with the following contents, and execute it
+```
+# Assign the IP address to br-ex
+ip addr add 192.168.130.2 dev br-ex
+
+# Interfaces up
+ip link set br-ex up
+ip link set ens9 up
+
+# Add route to provider-net network
+ip route add 192.168.130.0/24 dev br-ex src 192.168.130.2
+
+```
