@@ -154,8 +154,11 @@ Reboot the virtual machine
 
 After rebooting `br-ex` will not have the 192.168.130.2 address
 
-Create an /etc/rc.local file with the following contents, give it execution permissions, and execute it.
+Create an /etc/rc.local file with the following contents, give it execution permissions, and execute it. Notice the shebang line.
+
 ```
+#!/bin/sh -e
+
 # Assign the IP address to br-ex
 ip addr add 192.168.130.2 dev br-ex
 
