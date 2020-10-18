@@ -130,6 +130,9 @@ ssh stack@n3 'git clone https://opendev.org/openstack/devstack && cd devstack &&
 Copy `devstack/samples/local.conf` into the `devstack` directory, and add the following lines in the `[[local|localrc]]` section
 
 ```
+# Change the ADMIN_PASSWORD as required. By default it is "nomoresecret"
+
+# This interface will be bridged to the public network
 PUBLIC_INTERFACE=ens9
 
 # The addressing of the public network to be created by devstack. Will be a bridged extension of the
