@@ -1,0 +1,78 @@
+## Host machine
+
+This guide assumes the host is an Ubuntu 18.04 desktop with at least 16GB of RAM.
+
+### Virtualization
+
+Install KVM virtualization (if not ready yet)
+
+`sudo apt install qemu qemu-kvm libvirt-bin  bridge-utils  virt-manager`
+
+Make the current user member of kvm
+
+`sudo adduser $(whoami) kvm`
+
+Let it apply to the current shell
+
+`newgrp kvm`
+
+Install the utility to create virtual machines
+
+`sudo apt -y install libguestfs-tools`
+
+### Name resolution
+Ubuntu uses systemd-resolved, that in my case is problematic: name resolution fails randomly. It sets the DNS server name to 127.0.0.53. In order to disable it, execute the following steps.
+
+`rm /etc/resolv.conf`
+
+edit `/etc/resolv.conf` adding
+
+`nameserver 8.8.8.8`
+
+Execute
+
+`sudo systemctl disable systemd-resolved`
+
+`sudo systemctl stop systemd-resolved`
+
+### Configure the virsh network
+
+The DHCP service will be disabled in the host using
+
+`virsh`
+
+`net-destroy default`
+
+`net-edit default`
+
+remove the `<dhcp></dhcp>` tags
+
+`net-start default`
+
+I have to restart the computer for this to take effect. TODO: Find a less intrusive way. Restarting virsh service should be enough.
+
+Create a second network for connecting to the virtual machines in openstack. In order to do that, edit a file where the xml definition of the default network has been saved
+
+`virsh net-dumpxml default > provider-net.xml`
+
+Change the GUID and set the <ip address= > to 192.168.130.0 with mask 255.255.255.0, and the name to "provider-net"
+
+Then, create the new network
+
+```
+virsh net-define openstackvms.xml
+virsh net-start provider-net
+virsh net-autostart provider-net
+```
+
+Check that it has been created with the correct attributes using `virsh net-list`
+
+### Edit the /etc/hosts file
+
+Insert the following lines in /etc/hosts. The same will be done later in the created virtual machines.
+
+`192.168.122.201 n1`
+
+`192.168.122.202 n2`
+
+`192.168.122.202 n3`
