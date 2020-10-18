@@ -167,3 +167,22 @@ ip link set ens9 up
 ip route add 192.168.130.0/24 dev br-ex src 192.168.130.2
 
 ```
+
+As post-installation tasks, edit the “public” network using the Openstack GUI and as `admin` user, to:
+* Make it “shared”
+* Name it “external”, for compatibility with the descriptors
+* Enable DHCP
+
+Notice that the auth_url (identity service) is different from the one in microstack, and looks like
+
+`http://192.168.122.203/v3` (the v3 part is not reported by Horizon)
+
+Enable the metadata service by editing `/etc/nova/nova.conf` and making sure that “metadata” is in the enabled_apis configuration property
+
+`enabled_apis = osapi_compute,metadata`
+
+Enable the injection of a route to the metadata service in networks without router by editing the file `/etc/neutron/dhcp_agent.ini` and setting
+
+`enable_isolated_metadata = True`
+
+The openstack services must be reset to enable the changes.
