@@ -79,43 +79,70 @@ Insert the following lines in /etc/hosts. The same will be done later in the cre
 
 ## Devstack machine (n3)
 
-Create the image
+Start from an Ubuntu 18.04 image with 8MB of RAM memory, 2CPU and 30GB of space in drive.
+
+The ens3 interface will have the 192.168.122.203 IP address. The contents of the used netplan configuration file are 
 
 ```
-sudo virt-builder ubuntu-18.04 -o images/n3.qcow2 \
---format qcow2 \
---hostname n3 \
---size 30G \
---root-password password:root \
---edit '/etc/default/keyboard: s/^XKBLAYOUT=.*/XKBLAYOUT="es"/' \
---run-command "systemctl disable systemd-resolved" \
---run-command "systemctl stop systemd-resolved" \
---upload $HOME/osm-tests/img_gen/hosts.txt:/tmp/hosts \
---upload $HOME/osm-tests/img_gen/01-netcfg.yaml.n3:/tmp/01-netcfg.yaml \
---run-command "mv /tmp/hosts /etc/hosts" \
---run-command "mv /tmp/01-netcfg.yaml /etc/netplan/01-netcfg.yaml" \
---run-command "useradd -s /bin/bash -d /opt/stack -m stack" \
---run-command 'echo "stack ALL=(ALL) NOPASSWD: ALL" | tee /etc/sudoers.d/stack' \
---run-command "useradd -s /bin/bash -p osm -m osm" \
---run-command 'echo "osm ALL=(ALL) NOPASSWD: ALL" | tee /etc/sudoers.d/osm' \
---run-command "ssh-keygen -A" \
---edit '/etc/ssh/sshd_config: s/#PermitRootLogin.*/PermitRootLogin yes/' \
---run-command "rm /etc/resolv.conf" \
---run-command "echo nameserver 8.8.8.8 > /etc/resolv.conf" \
---run-command "apt-get -y update && apt-get -y upgrade" \
---run-command "apt install -y git" \
-```
-
-Do the initial setup
+network:
+  ethernets:
+    ens3:
+      addresses:
+      - 192.168.122.203/24
+      gateway4: 192.168.122.1
+      nameservers:
+        addresses:
+        - 8.8.8.8
+  version: 2
 
 ```
-# This does not work if done above
-ssh root@n3 'rm /etc/resolv.conf && echo nameserver 8.8.8.8 > /etc/resolv.conf'
+
+Add a new virtio interface connected to the provider-net network, but do not assign any network addresses.
+
+Execute the following commands as root
+
+```
+# Disable system-resolved
+systemctl disable systemd-resolved
+systemctl stop systemd-resolved
+rm /etc/resolv.conf
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+
+# Create stack user
+useradd -s /bin/bash -d /opt/stack -m stack"
+echo "stack ALL=(ALL) NOPASSWD: ALL" | tee /etc/sudoers.d/stack
+apt-get -y update && apt-get -y upgrade
+apt install -y git
+```
+Now, in the host machine
+
+```
 # Set the password of the "stack" user
 ssh root@n3 passwd stack
+
 # Configure to avoid typing password
 ssh-copy-id stack@n3
 
-# Install devstack 
+# Get Devstack code
 ssh stack@n3 'git clone https://opendev.org/openstack/devstack && cd devstack && git checkout stable/ussuri'
-scp $HOME/osm-tests/img_gen/local.2intf.conf stack@n3:./devstack/local.conf
+```
+
+Copy `devstack/samples/local.conf` into the `devstack` directory, and add the following lines in the `[[local|localrc]]` section
+
+```
+PUBLIC_INTERFACE=ens9
+
+# The addressing of the public network to be created by devstack. Will be a bridged extension of the
+# virsh network created in the host
+FLOATING_RANGE=192.168.130.0/24
+
+# Will use .2, because this address will be assigned by Devstack to the br-ex bridge
+PUBLIC_NETWORK_GATEWAY=192.168.130.2
+
+# A set of addresses normally not assigned by the modem
+Q_FLOATING_ALLOCATION_POOL=start=192.168.130.210,end=192.168.130.254
+
+# Enable ceilometer and gnocchi, pointing to the stable branch
+enable_plugin ceilometer https://git.openstack.org/openstack/ceilometer.git stable/ussuri
+CEILOMETER_BACKEND=gnocchi
+```
