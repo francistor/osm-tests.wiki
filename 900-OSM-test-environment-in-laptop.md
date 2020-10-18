@@ -105,3 +105,17 @@ sudo virt-builder ubuntu-18.04 -o images/n3.qcow2 \
 --run-command "apt-get -y update && apt-get -y upgrade" \
 --run-command "apt install -y git" \
 ```
+
+Do the initial setup
+
+```
+# This does not work if done above
+ssh root@n3 'rm /etc/resolv.conf && echo nameserver 8.8.8.8 > /etc/resolv.conf'
+# Set the password of the "stack" user
+ssh root@n3 passwd stack
+# Configure to avoid typing password
+ssh-copy-id stack@n3
+
+# Install devstack 
+ssh stack@n3 'git clone https://opendev.org/openstack/devstack && cd devstack && git checkout stable/ussuri'
+scp $HOME/osm-tests/img_gen/local.2intf.conf stack@n3:./devstack/local.conf
