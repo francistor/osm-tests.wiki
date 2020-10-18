@@ -76,3 +76,32 @@ Insert the following lines in /etc/hosts. The same will be done later in the cre
 `192.168.122.202 n2`
 
 `192.168.122.202 n3`
+
+## Devstack machine (n3)
+
+Create the image
+
+```
+sudo virt-builder ubuntu-18.04 -o images/n3.qcow2 \
+--format qcow2 \
+--hostname n3 \
+--size 30G \
+--root-password password:root \
+--edit '/etc/default/keyboard: s/^XKBLAYOUT=.*/XKBLAYOUT="es"/' \
+--run-command "systemctl disable systemd-resolved" \
+--run-command "systemctl stop systemd-resolved" \
+--upload $HOME/osm-tests/img_gen/hosts.txt:/tmp/hosts \
+--upload $HOME/osm-tests/img_gen/01-netcfg.yaml.n3:/tmp/01-netcfg.yaml \
+--run-command "mv /tmp/hosts /etc/hosts" \
+--run-command "mv /tmp/01-netcfg.yaml /etc/netplan/01-netcfg.yaml" \
+--run-command "useradd -s /bin/bash -d /opt/stack -m stack" \
+--run-command 'echo "stack ALL=(ALL) NOPASSWD: ALL" | tee /etc/sudoers.d/stack' \
+--run-command "useradd -s /bin/bash -p osm -m osm" \
+--run-command 'echo "osm ALL=(ALL) NOPASSWD: ALL" | tee /etc/sudoers.d/osm' \
+--run-command "ssh-keygen -A" \
+--edit '/etc/ssh/sshd_config: s/#PermitRootLogin.*/PermitRootLogin yes/' \
+--run-command "rm /etc/resolv.conf" \
+--run-command "echo nameserver 8.8.8.8 > /etc/resolv.conf" \
+--run-command "apt-get -y update && apt-get -y upgrade" \
+--run-command "apt install -y git" \
+```
