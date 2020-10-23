@@ -127,6 +127,11 @@ ssh-copy-id stack@n3
 ssh stack@n3 'git clone https://opendev.org/openstack/devstack && cd devstack && git checkout stable/ussuri'
 ```
 
+The devstack bridge has to be connected to the second interface in the VM created. In order to do that, we specify the PUBLIC_INTERFACE
+as the second virtio interface created and assign the FLOATING_RANGE with the addressing scheme of the provider-net in virsh. The
+br-ex bridge needs an address in the provider-net interface, to be assigned using PUBLIC_NETWORK_GATEWAY. We'll use 130.2 for that 
+purpose.
+
 Copy `devstack/samples/local.conf` into the `devstack` directory, and add the following lines in the `[[local|localrc]]` section
 
 ```
@@ -168,6 +173,9 @@ ip link set ens9 up
 
 # Add route to provider-net network
 ip route add 192.168.130.0/24 dev br-ex src 192.168.130.2
+
+# Attach the loop device for Cinder. For some reason gets lost
+losetup -f /opt/stack/data/stack-volumes-lvmdriver-1-backing-file
 
 ```
 
