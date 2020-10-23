@@ -129,8 +129,8 @@ ssh stack@n3 'git clone https://opendev.org/openstack/devstack && cd devstack &&
 
 The devstack bridge has to be connected to the second interface in the VM created. In order to do that, we specify the PUBLIC_INTERFACE
 as the second virtio interface created and assign the FLOATING_RANGE with the addressing scheme of the provider-net in virsh. The
-br-ex bridge needs an address in the provider-net interface, to be assigned using PUBLIC_NETWORK_GATEWAY. We'll use 130.2 for that 
-purpose.
+br-ex bridge needs an address in the provider-net interface. We'll use 130.2 for that purpose later, after reboot (installation will 
+assign 130.1 to it, duplicating).
 
 Copy `devstack/samples/local.conf` into the `devstack` directory, and add the following lines in the `[[local|localrc]]` section
 
@@ -144,8 +144,7 @@ PUBLIC_INTERFACE=ens9
 # virsh network created in the host
 FLOATING_RANGE=192.168.130.0/24
 
-# Will use .2, because this address will be assigned by Devstack to the br-ex bridge
-PUBLIC_NETWORK_GATEWAY=192.168.130.2
+PUBLIC_NETWORK_GATEWAY=192.168.130.1
 
 # A set of addresses normally not assigned by the modem
 Q_FLOATING_ALLOCATION_POOL=start=192.168.130.210,end=192.168.130.254
