@@ -201,11 +201,11 @@ The openstack services must be reset to enable the changes.
 
 Openstack processes run as services
 
-sudo systemctl list-units --type=service|grep devstack
+`sudo systemctl list-units --type=service|grep devstack`
 
 To check the logs of a module
 
-sudo journalctl -f --unit devstack@n-cpu.service --unit devstack@c-vol.service
+`sudo journalctl -f --unit devstack@n-cpu.service --unit devstack@c-vol.service`
 
 If there are errors creating volumes
 
