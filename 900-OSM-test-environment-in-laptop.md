@@ -212,3 +212,5 @@ If there are errors creating volumes
 
 `sudo losetup -f /opt/stack/data/stack-volumes-lvmdriver-1-backing-file`
 
+and restart cinder
+
