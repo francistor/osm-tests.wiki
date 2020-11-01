@@ -18,6 +18,13 @@ To see all the models for different Network services
 juju models
 ```
 
+To see the logs of a model, first switch to it, then execute the debug-log command
+
+```
+juju switch <model-uuid>
+juju debug-log
+```
+
 To destroy a model and all associated resources
 
 ```
