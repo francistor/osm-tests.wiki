@@ -1,4 +1,4 @@
-## OSM unaware of VM statuses.
+## OSM unaware of VM statuses
 
 If VM are down in Openstack, osm ns-list shows READY status.
 
@@ -22,3 +22,6 @@ francisco@n2:~$ openstack server list
 | 19170576-32cf-4e33-a8f2-0a149dd22c25 | ubuntu_2vdu_day2_ns-1-mgmtVM-1 | SHUTOFF | ubuntu_2vdu_day2_ns-internal=192.168.242.159; external=2001:db8::147, 192.168.122.219    | bionic-cloud   | dataVM-flv-1 |
 +--------------------------------------+--------------------------------+---------+------------------------------------------------------------------------------------------+----------------+--------------+
 ```
+## Deployments fail if RO started when VIM not available
+
+Shows as an error in OSM stating that cannot get the id for the specified tenant name.
