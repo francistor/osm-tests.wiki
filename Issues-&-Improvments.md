@@ -25,3 +25,5 @@ francisco@n2:~$ openstack server list
 ## Deployments fail if RO started when VIM not available
 
 Shows as an error in OSM stating that cannot get the id for the specified tenant name.
+
+## Base Execution Environment tries to install software every time the pod starts
