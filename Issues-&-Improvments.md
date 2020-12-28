@@ -27,3 +27,15 @@ francisco@n2:~$ openstack server list
 Shows as an error in OSM stating that cannot get the id for the specified tenant name.
 
 ## Base Execution Environment tries to install software every time the pod starts
+
+## Mon
+
+To get the metrics requested not answered by Gnocchi
+
+```
+sudo tcpdump -i any host n3 -v|grep "does not"
+```
+
+* When requesting cpu_utilization, the exception thrown if the aggregation does not exist is not catched for the fallback. CPU metric is thus not retrieved
+
+
