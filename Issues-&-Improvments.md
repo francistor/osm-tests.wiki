@@ -39,3 +39,67 @@ sudo tcpdump -i any host n3 -v|grep "does not"
 * When requesting cpu_utilization, the exception thrown if the aggregation does not exist is not catched for the fallback. CPU metric is thus not retrieved
 
 
+### Queens
+
+This is a snapshot of the metrics that are successfully collected
+
+```
+# HELP osm_average_memory_utilization OSM metric
+# TYPE osm_average_memory_utilization gauge
+osm_average_memory_utilization{ns_id="4de81a01-8444-4bc1-948b-da3a48f576fc",ns_name="hackfest_basic-ns-metrics",project_id="2a734389-382a-411b-b991-87a307ba50d4",vdu_name="hackfest_basic-n-1-hackfest_basic_metrics-VM-0",vnf_member_index="1"} 203.0
+# HELP osm_packets_sent OSM metric
+# TYPE osm_packets_sent gauge
+osm_packets_sent{ns_id="4de81a01-8444-4bc1-948b-da3a48f576fc",ns_name="hackfest_basic-ns-metrics",project_id="2a734389-382a-411b-b991-87a307ba50d4",vdu_name="hackfest_basic-n-1-hackfest_basic_metrics-VM-0",vnf_member_index="1"} 0.5134313611
+# HELP osm_packets_received OSM metric
+# TYPE osm_packets_received gauge
+osm_packets_received{ns_id="4de81a01-8444-4bc1-948b-da3a48f576fc",ns_name="hackfest_basic-ns-metrics",project_id="2a734389-382a-411b-b991-87a307ba50d4",vdu_name="hackfest_basic-n-1-hackfest_basic_metrics-VM-0",vnf_member_index="1"} 0.0333477695
+# HELP osm_disk_read_ops OSM metric
+# TYPE osm_disk_read_ops gauge
+osm_disk_read_ops{ns_id="4de81a01-8444-4bc1-948b-da3a48f576fc",ns_name="hackfest_basic-ns-metrics",project_id="2a734389-382a-411b-b991-87a307ba50d4",vdu_name="hackfest_basic-n-1-hackfest_basic_metrics-VM-0",vnf_member_index="1"} 0.2734391771
+# HELP osm_disk_write_ops OSM metric
+# TYPE osm_disk_write_ops gauge
+osm_disk_write_ops{ns_id="4de81a01-8444-4bc1-948b-da3a48f576fc",ns_name="hackfest_basic-ns-metrics",project_id="2a734389-382a-411b-b991-87a307ba50d4",vdu_name="hackfest_basic-n-1-hackfest_basic_metrics-VM-0",vnf_member_index="1"} 0.5233152162
+# HELP osm_disk_read_bytes OSM metric
+# TYPE osm_disk_read_bytes gauge
+osm_disk_read_bytes{ns_id="4de81a01-8444-4bc1-948b-da3a48f576fc",ns_name="hackfest_basic-ns-metrics",project_id="2a734389-382a-411b-b991-87a307ba50d4",vdu_name="hackfest_basic-n-1-hackfest_basic_metrics-VM-0",vnf_member_index="1"} 8985.4266065295
+# HELP osm_disk_write_bytes OSM metric
+# TYPE osm_disk_write_bytes gauge
+osm_disk_write_bytes{ns_id="4de81a01-8444-4bc1-948b-da3a48f576fc",ns_name="hackfest_basic-ns-metrics",project_id="2a734389-382a-411b-b991-87a307ba50d4",vdu_name="hackfest_basic-n-1-hackfest_basic_metrics-VM-0",vnf_member_index="1"} 12630.4325177739
+# HELP osm_packets_out_dropped OSM metric
+# TYPE osm_packets_out_dropped gauge
+osm_packets_out_dropped{ns_id="4de81a01-8444-4bc1-948b-da3a48f576fc",ns_name="hackfest_basic-ns-metrics",project_id="2a734389-382a-411b-b991-87a307ba50d4",vdu_name="hackfest_basic-n-1-hackfest_basic_metrics-VM-0",vnf_member_index="1"} 0.0
+# HELP osm_packets_in_dropped OSM metric
+# TYPE osm_packets_in_dropped gauge
+osm_packets_in_dropped{ns_id="4de81a01-8444-4bc1-948b-da3a48f576fc",ns_name="hackfest_basic-ns-metrics",project_id="2a734389-382a-411b-b991-87a307ba50d4",vdu_name="hackfest_basic-n-1-hackfest_basic_metrics-VM-0",vnf_member_index="1"} 0.0
+# HELP osm_vm_status OSM metric
+# TYPE osm_vm_status gauge
+osm_vm_status{ns_name="hackfest_basic-ns-metrics",nsr_id="4de81a01-8444-4bc1-948b-da3a48f576fc",project_id="2a734389-382a-411b-b991-87a307ba50d4",resource_uuid="b1b7e2fb-d263-4545-a9d3-321ef26e3667",vdur_name="hackfest_basic-n-1-hackfest_basic_metrics-VM-0",vim_account_id="99b7c631-e7d3-44b1-8bed-8e19f77af862",vnf_member_index="1"} 1.0
+```
+
+For CPU, the following error occurs
+
+```
+12/28/2020 02:22:57 PM - osm_mon.collector.vnf_collectors.openstack - ERROR - Error collecting metric cpu_utilization for vdu hackfest_basic-n-1-hackfest_basic_metrics-VM-0
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/osm_mon/collector/vnf_collectors/openstack.py", line 130, in collect
+    value = self.backend.collect_metric(metric_type, openstack_metric_name, resource_id)
+  File "/usr/lib/python3/dist-packages/osm_mon/collector/vnf_collectors/openstack.py", line 185, in collect_metric
+    return self._collect_instance_metric(metric_name, resource_id)
+  File "/usr/lib/python3/dist-packages/osm_mon/collector/vnf_collectors/openstack.py", line 218, in _collect_instance_metric
+    resource_id=resource_id)
+  File "/usr/lib/python3/dist-packages/gnocchiclient/v1/metric.py", line 279, in get_measures
+    measures = self._get(url, params=params).json()
+  File "/usr/lib/python3/dist-packages/gnocchiclient/v1/base.py", line 37, in _get
+    return self.client.api.get(*args, **kwargs)
+  File "/usr/local/lib/python3.6/dist-packages/keystoneauth1/adapter.py", line 395, in get
+    return self.request(url, 'GET', **kwargs)
+  File "/usr/lib/python3/dist-packages/gnocchiclient/client.py", line 52, in request
+    raise exceptions.from_response(resp, method)
+  File "/usr/lib/python3/dist-packages/gnocchiclient/exceptions.py", line 245, in from_response
+    if enhanced_cls.match.match(desc):
+TypeError: expected string or bytes-like object
+12/28/2020 02:22:57 PM - osm_mon.collector.vnf_collectors.openstack - INFO - Error in metric collection: expected string or bytes-like object
+12/28/2020 02:22:57 PM - osm_mon.collector.vnf_collectors.openstack - INFO - Collecting metric type: MetricType.INSTANCE and metric_name: average_memory_utilization and resource_id b1b7e2fb-d263-4545-a9d3-321ef26e3667 and 
+```
+
+
