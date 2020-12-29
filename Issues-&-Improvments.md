@@ -101,5 +101,16 @@ TypeError: expected string or bytes-like object
 12/28/2020 02:22:57 PM - osm_mon.collector.vnf_collectors.openstack - INFO - Error in metric collection: expected string or bytes-like object
 12/28/2020 02:22:57 PM - osm_mon.collector.vnf_collectors.openstack - INFO - Collecting metric type: MetricType.INSTANCE and metric_name: average_memory_utilization and resource_id b1b7e2fb-d263-4545-a9d3-321ef26e3667 and 
 ```
+## Test errors
+
+### Basic 12. NS primitives
+
+Need to update image name to unbunto16.04 (with dot)
+
+Install hook fails with
+
+```
+all subprocess.CalledProcessError: Command '['pip3', 'install', '-U', '--no-index', '-f', 'wheelhouse', 'setuptools-scm']' returned non-zero exit status 1
+```
 
 
