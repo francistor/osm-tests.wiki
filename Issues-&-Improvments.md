@@ -113,4 +113,14 @@ Install hook fails with
 all subprocess.CalledProcessError: Command '['pip3', 'install', '-U', '--no-index', '-f', 'wheelhouse', 'setuptools-scm']' returned non-zero exit status 1
 ```
 
+## Issue with helm 2.5
+
+To avoid K8s cluster initialization failure, uninstall helm 2.5 and install helm 2.7 in LCM pod
+
+```
+rm /usr/local/bin/helm
+curl https://get.helm.sh/helm-v2.17.0-linux-amd64.tar.gz --output helm-v2.17.0.tar.gz && tar -zxvf helm-v2.17.0.tar.gz && mv linux-amd64/helm /usr/local/bin/helm && rm -r linux-amd64/
+```
+
+
 
