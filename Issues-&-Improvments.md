@@ -38,6 +38,70 @@ sudo tcpdump -i any host n3 -v|grep "does not"
 
 * When requesting cpu_utilization, the exception thrown if the aggregation does not exist is not catched for the fallback. CPU metric is thus not retrieved
 
+### Ussuri
+
+```
+01/01/2021 01:23:14 PM - osm_mon.collector.vnf_collectors.openstack - INFO - Using gnocchi backend to collect metric
+01/01/2021 01:23:14 PM - osm_mon.collector.vnf_collectors.openstack - INFO - Collecting metric type: MetricType.INSTANCE and metric_name: cpu_utilization and resource_id 41d7f864-5093-4da2-866f-9831dd4aea61 and 
+
+N2VC 2021-01-01 13:23:15.012935 (+0.000)   n2vc_juju_conn.py::N2VCJujuConnector.__init__():148
+api_proxy is not configured
+01/01/2021 01:23:15 PM - osm_mon.collector.vnf_collectors.juju - INFO - N2VC juju connector initialized
+01/01/2021 01:23:15 PM - osm_mon.collector.vnf_collectors.openstack - ERROR - Error collecting metric cpu_utilization for vdu sa_01-vnf_with_v-1-hackfest_basic_metrics-VM-0
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/osm_mon/collector/vnf_collectors/openstack.py", line 130, in collect
+    value = self.backend.collect_metric(metric_type, openstack_metric_name, resource_id)
+  File "/usr/lib/python3/dist-packages/osm_mon/collector/vnf_collectors/openstack.py", line 185, in collect_metric
+    return self._collect_instance_metric(metric_name, resource_id)
+  File "/usr/lib/python3/dist-packages/osm_mon/collector/vnf_collectors/openstack.py", line 218, in _collect_instance_metric
+    resource_id=resource_id)
+  File "/usr/lib/python3/dist-packages/gnocchiclient/v1/metric.py", line 279, in get_measures
+    measures = self._get(url, params=params).json()
+  File "/usr/lib/python3/dist-packages/gnocchiclient/v1/base.py", line 37, in _get
+    return self.client.api.get(*args, **kwargs)
+  File "/usr/local/lib/python3.6/dist-packages/keystoneauth1/adapter.py", line 395, in get
+    return self.request(url, 'GET', **kwargs)
+  File "/usr/lib/python3/dist-packages/gnocchiclient/client.py", line 52, in request
+    raise exceptions.from_response(resp, method)
+  File "/usr/lib/python3/dist-packages/gnocchiclient/exceptions.py", line 245, in from_response
+    if enhanced_cls.match.match(desc):
+TypeError: expected string or bytes-like object
+01/01/2021 01:23:15 PM - osm_mon.collector.vnf_collectors.openstack - INFO - Error in metric collection: expected string or bytes-like object
+01/01/2021 01:23:15 PM - osm_mon.collector.vnf_collectors.openstack - INFO - Collecting metric type: MetricType.INSTANCE and metric_name: average_memory_utilization and resource_id 41d7f864-5093-4da2-866f-9831dd4aea61 and 
+01/01/2021 01:23:15 PM - osm_mon.collector.vnf_collectors.openstack - INFO - value: 179.734375
+01/01/2021 01:23:15 PM - osm_mon.collector.vnf_collectors.openstack - INFO - Collecting metric type: MetricType.INTERFACE_ALL and metric_name: packets_sent and resource_id 41d7f864-5093-4da2-866f-9831dd4aea61 and 
+01/01/2021 01:23:15 PM - osm_mon.collector.vnf_collectors.openstack - INFO - metric value is empty
+01/01/2021 01:23:15 PM - osm_mon.collector.vnf_collectors.openstack - INFO - Collecting metric type: MetricType.INTERFACE_ALL and metric_name: packets_received and resource_id 41d7f864-5093-4da2-866f-9831dd4aea61 and 
+01/01/2021 01:23:15 PM - osm_mon.collector.vnf_collectors.openstack - INFO - metric value is empty
+01/01/2021 01:23:15 PM - osm_mon.collector.vnf_collectors.openstack - INFO - Collecting metric type: MetricType.INSTANCE and metric_name: disk_read_ops and resource_id 41d7f864-5093-4da2-866f-9831dd4aea61 and 
+01/01/2021 01:23:15 PM - osm_mon.collector.vnf_collectors.openstack - INFO - metric value is empty
+01/01/2021 01:23:15 PM - osm_mon.collector.vnf_collectors.openstack - INFO - Collecting metric type: MetricType.INSTANCE and metric_name: disk_write_ops and resource_id 41d7f864-5093-4da2-866f-9831dd4aea61 and 
+01/01/2021 01:23:15 PM - osm_mon.collector.vnf_collectors.openstack - INFO - metric value is empty
+01/01/2021 01:23:15 PM - osm_mon.collector.vnf_collectors.openstack - INFO - Collecting metric type: MetricType.INSTANCE and metric_name: disk_read_bytes and resource_id 41d7f864-5093-4da2-866f-9831dd4aea61 and 
+01/01/2021 01:23:15 PM - osm_mon.collector.vnf_collectors.openstack - INFO - metric value is empty
+01/01/2021 01:23:15 PM - osm_mon.collector.vnf_collectors.openstack - INFO - Collecting metric type: MetricType.INSTANCE and metric_name: disk_write_bytes and resource_id 41d7f864-5093-4da2-866f-9831dd4aea61 and 
+01/01/2021 01:23:16 PM - osm_mon.collector.vnf_collectors.openstack - INFO - metric value is empty
+01/01/2021 01:23:16 PM - osm_mon.collector.vnf_collectors.openstack - INFO - Collecting metric type: MetricType.INTERFACE_ALL and metric_name: packets_out_dropped and resource_id 41d7f864-5093-4da2-866f-9831dd4aea61 and 
+01/01/2021 01:23:16 PM - osm_mon.collector.vnf_collectors.openstack - INFO - value: 0.0
+01/01/2021 01:23:16 PM - osm_mon.collector.vnf_collectors.openstack - INFO - Collecting metric type: MetricType.INTERFACE_ALL and metric_name: packets_in_dropped and resource_id 41d7f864-5093-4da2-866f-9831dd4aea61 and 
+01/01/2021 01:23:16 PM - osm_mon.collector.vnf_collectors.openstack - INFO - value: 0.0
+01/01/2021 01:23:18 PM - osm_mon.evaluator.backends.prometheus - INFO - Querying Prometheus: http://prometheus:9090/api/v1/query?query=osm_cpu_utilization{ns_id="aca18252-579c-482f-822d-5a6d8114f93f",vnf_member_index="1",vdu_name="sa_01-vnf_with_v-1-hackfest_basic_metrics-VM-0"}
+01/01/2021 01:23:18 PM - osm_mon.evaluator.service - WARNING - No metric result for alarm 05b03682-aa74-49f1-8576-9f57927d5bcc
+01/01/2021 01:23:18 PM - osm_mon.evaluator.evaluator - INFO - Sent alarm notification: {'schema_version': '1.1', 'schema_type': 'notify_alarm', 'notify_details': {'alarm_uuid': '05b03682-aa74-49f1-8576-9f57927d5bcc', 'metric_name': 'cpu_utilization', 'threshold_value': 60.0, 'operation': 'gt', 'severity': 'critical', 'status': 'insufficient-data', 'start_date': '01-01-2021 13:23:18', 'tags': {'ns_id': 'aca18252-579c-482f-822d-5a6d8114f93f', 'vnf_member_index': '1', 'vdu_name': 'sa_01-vnf_with_v-1-hackfest_basic_metrics-VM-0'}}}
+
+```
+
+A network trace shows non existing metrics
+
+```
+	{"code": 404, "title": "Not Found", "description": {"cause": "Aggregation method does not exist for this metric", "detail": {"metric": "71c5b404-8ddc-4fd7-a473-f703cdd83038", "aggregation_method": "rate:mean"}}}[!http]
+	{"code": 404, "title": "Not Found", "description": "Metric network.outgoing.packets.rate does not exist"}[!http]
+	{"code": 404, "title": "Not Found", "description": "Metric network.incoming.packets.rate does not exist"}[!http]
+	{"code": 404, "title": "Not Found", "description": "Metric disk.read.requests.rate does not exist"}[!http]
+	{"code": 404, "title": "Not Found", "description": "Metric disk.write.requests.rate does not exist"}[!http]
+	{"code": 404, "title": "Not Found", "description": "Metric disk.read.bytes.rate does not exist"}[!http]
+	{"code": 404, "title": "Not Found", "description": "Metric disk.write.bytes.rate does not exist"}[!http]
+```
 
 ### Queens
 
