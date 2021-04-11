@@ -1,6 +1,13 @@
+## Setup
+
+The kubernetes cluster on which OSM resides is setup as a cloud for the Juju client, and a controller is bootstrapped there, in the namespace `controller-osm`.
+
+An LXD cluster is also installed and setup as another cloud for the controller, with the name `lxd-cloud`. This one is the default.
+
+
 ## Juju commands
 
-There should be a controller named osm
+There should be a controller named osmc
 
 ```
 juju controllers
