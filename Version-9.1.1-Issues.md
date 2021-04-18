@@ -38,3 +38,39 @@ Test SSH Access With The New Password
     Variable Should Exist  ${vnf_ip_addr}  msg=IP address of the management VNF is not available
     Wait until keyword succeeds  5m   10s  Test SSH Connection  ${vnf_ip_addr}  ${username}  ${new_password}  ${EMPTY}
 ```
+
+## basic06
+
+Replace
+
+```
+${rc}  ${stdout}=  Run and Return RC and Output  osm ns-op-show ${ns_operation_id} --literal | yq .operationState | tr -d \\"
+
+# and
+
+${rc}  ${stdout}=  Run and Return RC and Output  osm vnf-show ${vnf_id} --literal | yq .vdur[].name | tr -d \\"
+
+```
+
+with 
+
+```
+${rc}  ${stdout}=  Run and Return RC and Output  osm ns-op-show ${ns_operation_id} --literal | yq e .operationState - | tr -d \\"
+
+# and
+
+${rc}  ${stdout}=  Run and Return RC and Output  osm vnf-show ${vnf_id} --literal | yq e '.vdur[].name' - | tr -d \\"
+```
+
+Also, replace the 30 waiting time for ssh to be up with
+
+```
+${ssh_wait_time}  5min
+${ssh_poll_time}  10s
+
+# ...
+
+    Wait until keyword succeeds   ${ssh_wait_time}  ${ssh_poll_time}   Test SSH Connection  ${vnf_1_ip_addr}  ${username}  ${password}  ${privatekey}
+    Wait until keyword succeeds   ${ssh_wait_time}  ${ssh_poll_time}   Test SSH Connection  ${vnf_2_ip_addr}  ${username}  ${password}  ${privatekey}
+```
+
