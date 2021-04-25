@@ -74,3 +74,19 @@ ${ssh_poll_time}  10s
     Wait until keyword succeeds   ${ssh_wait_time}  ${ssh_poll_time}   Test SSH Connection  ${vnf_2_ip_addr}  ${username}  ${password}  ${privatekey}
 ```
 
+## k8s_04-openldap
+
+Requires a change in ns_lib.robot
+
+Replace
+
+```
+# In keyword Get Vnf Kdu Replica Count
+${rc}  ${stdout}=  Run and Return RC and Output  osm vnf-show ${vnf_id} --kdu ${kdu_name} | yq .config.replicaCount | tr -d \\"
+```
+
+with 
+
+```
+${rc}  ${stdout}=  Run and Return RC and Output  osm vnf-show ${vnf_id} --kdu ${kdu_name} | yq e '.config.replicaCount' - | tr -d \\"
+```
