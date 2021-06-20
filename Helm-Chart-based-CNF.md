@@ -24,8 +24,8 @@ osm vnfpkg-create  '/home/francisco/osm-tests/descriptors/exampleCNF/exampleCNF_
 osm nspkg-create '/home/francisco/osm-tests/descriptors/exampleCNF/exampleCNF_ns'  
 osm k8scluster-add --creds /home/francisco/kube-osm.config --version v1 --vim devstack-vim --k8s-nets '{"net1": "external"}' k8s-test --description "test cluster"
 
-# 
-osm ns-create --ns_name nginxNS --nsd_name nginx_ns --vim_account devstack-vim --config '{vld: [ {name: mgmtnet, vim-network-name: external} ] }' --config_file /home/francisco/osm-tests/descriptors/exampleCNF/exampleCNF_ns/params/params.yaml
+# Instantiate
+osm ns-create --ns_name nginxNS --nsd_name nginx_ns --vim_account devstack-vim --config_file /home/francisco/osm-tests/descriptors/exampleCNF/exampleCNF_ns/params/params.yaml
 
 osm ns-action --action_name upgrade --vnf_name openldap --kdu_name ldap --params '{"replicaCount":"3",}' ldap
 
