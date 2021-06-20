@@ -31,7 +31,7 @@ osm ns-action --action_name upgrade --vnf_name openldap --kdu_name ldap --params
 
 ```
 
-The file passed as --config_file may contain overrides, and parameters used as values.yaml in the property `additionaParamsForVnf.additionalParamsForKdu[additionalParams]`
+The file passed as `--config_file` may contain overrides, and parameters used as values.yaml in the property `additionaParamsForVnf.additionalParamsForKdu[additionalParams]`
 
 ```
 k8s-namespace: osm-test-ns
