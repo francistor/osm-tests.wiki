@@ -7,7 +7,7 @@ An LXD cluster is also installed and setup as another cloud for the controller, 
 
 ## Juju commands
 
-There should be a controller named osmc
+There should be a controller named `osm`
 
 ```
 juju controllers
