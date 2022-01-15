@@ -19,5 +19,19 @@
 * [Redirect Ports](https://github.com/francistor/osm-tests/wiki/Redirect-ports)
 * [Modify pod code](https://github.com/francistor/osm-tests/wiki/Modify-pod-code)
 * [Juju in OSM](https://github.com/francistor/osm-tests/wiki/Juju-in-OSM)
+* [Executing a comand in the namespace of a pod](https://github.com/francistor/osm-tests/wiki/Executing-a-command-in-the-namespace-of-a-pod)
+
+## Testing
+* [Executing robot tests](https://github.com/francistor/osm-tests/wiki/Executing-Robot-tests)
+* [Execution environment for SNMP](https://github.com/francistor/osm-tests/wiki/Execution-environment-for-SNMP)
+
+## Development
+* [OSM Development](https://github.com/francistor/osm-tests/wiki/OSM-Development)
+* [Improvements in mon](https://github.com/francistor/osm-tests/wiki/Improvements-in-MON)
+
+## Openstack
+[Gnocchi](https://github.com/francistor/osm-tests/wiki/Gnocchi)
+
+
 
 
