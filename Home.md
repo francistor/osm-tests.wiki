@@ -30,7 +30,7 @@
 * [Improvements in mon](https://github.com/francistor/osm-tests/wiki/Improvements-in-MON)
 
 ## Openstack
-[Gnocchi](https://github.com/francistor/osm-tests/wiki/Gnocchi)
+* [Gnocchi](https://github.com/francistor/osm-tests/wiki/Gnocchi)
 
 
 
