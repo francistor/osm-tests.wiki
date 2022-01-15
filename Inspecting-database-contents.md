@@ -2,7 +2,7 @@
 Get a shell in the mongo pod (/bin/bash) or, better still directly the mongo command
 
 ```
-kubectl --namespace osm exec -it mongo-0 mongo
+kubectl --namespace osm exec -it mongodb-k8s-0 mongo
 
 > show dbs
 admin   0.000GB
