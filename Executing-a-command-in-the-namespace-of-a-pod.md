@@ -1,5 +1,3 @@
-## Execute comman in the namespace of a Pod
-
 Get the target container with `docker ps|grep <name-to-look-for>`
 Get the pid of the process `with docker inspect --format '{{ .State.Pid }}' container-id-or-name`
 
