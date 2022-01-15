@@ -11,3 +11,13 @@
 * [Deploying KNF using microk8s](https://github.com/francistor/osm-tests/wiki/Deploying-KNF-using-microk8s)
 * [Charmed installation](https://github.com/francistor/osm-tests/wiki/Charmed-installation)
 
+## Operation
+
+* [How to modify and verify a descriptor package](https://github.com/francistor/osm-tests/wiki/How-to-modify-and-verify-a-descriptor-package)
+* [Inspecting database contents](https://github.com/francistor/osm-tests/wiki/Inspecting-database-contents)
+* [Enter LXC containers](https://github.com/francistor/osm-tests/wiki/Enter-into-LXC-containers)
+* [Redirect Ports](https://github.com/francistor/osm-tests/wiki/Redirect-ports)
+* [Modify pod code](https://github.com/francistor/osm-tests/wiki/Modify-pod-code)
+* [Juju in OSM](https://github.com/francistor/osm-tests/wiki/Juju-in-OSM)
+
+
