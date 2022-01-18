@@ -83,7 +83,7 @@ Reboot the virtual machine
 
 After rebooting `br-ex` will not have the 192.168.130.2 address
 
-Create an /etc/rc.local file with the following contents, give it execution permissions, and execute it. Notice the shebang line.
+Create an `/etc/rc.local` file with the following contents, give it execution permissions, and execute it. Notice the shebang line.
 
 ```
 #!/bin/sh -e
