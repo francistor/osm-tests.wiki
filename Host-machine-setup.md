@@ -163,7 +163,12 @@ sudo -H python3 -m pip install git+https://osm.etsi.org/gerrit/osm/osmclient
 Install the openstack client and the Heat client
 ```
 sudo apt-get install python-openstackclient
+
+# Heat client
 sudo -H pip install python-heatclient
+
+# To avoid cryptography warnings
+pip3 install cryptography==3.3.2
 ```
 
 ## Install Juju
