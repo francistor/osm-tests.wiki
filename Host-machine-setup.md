@@ -159,6 +159,13 @@ sudo -H python3 -m pip install git+https://osm.etsi.org/gerrit/osm/IM --upgrade
 sudo -H python3 -m pip install git+https://osm.etsi.org/gerrit/osm/osmclient
 ```
 
+
+Install the openstack client and the Heat client
+```
+sudo apt-get install python-openstackclient
+sudo -H pip install python-heatclient
+```
+
 ## Install Juju
 
 Needed for some housekeeping scripts, among other uses.
