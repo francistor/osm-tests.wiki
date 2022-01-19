@@ -77,6 +77,14 @@ enable_plugin ceilometer https://git.openstack.org/openstack/ceilometer.git stab
 CEILOMETER_BACKEND=gnocchi
 ```
 
+Additional configuration to enable Heat, under the same section `[[local|localrc]]`
+```
+#Enable heat services
+enable_service h-eng h-api h-api-cfn h-api-cw
+#Enable heat plugin
+enable_plugin heat https://opendev.org/openstack/heat stable/ussuri
+```
+
 Execute from the console, and the "stack" user `./stack.sh.`
 
 Reboot the virtual machine
