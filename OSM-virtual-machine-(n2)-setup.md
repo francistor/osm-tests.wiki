@@ -79,7 +79,3 @@ chmod +x install_osm.sh
 # /swap.img	none	swap	sw	0	0
 
 ```
-
-Install the openstack client
-
-`sudo apt-get install python-openstackclient`
