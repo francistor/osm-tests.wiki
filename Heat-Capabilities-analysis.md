@@ -12,4 +12,7 @@ openstack stack resource list my-machine
 
 # Show a specific resource
 openstack stack resource show my-machine my-resource
+
+# Update the stack
+openstack stack update -t heat.yaml my-machine
 ```
