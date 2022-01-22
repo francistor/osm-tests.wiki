@@ -31,6 +31,7 @@
 
 ## Openstack
 * [Gnocchi](https://github.com/francistor/osm-tests/wiki/Gnocchi)
+* [Heat](https://github.com/francistor/osm-tests/wiki/Heat-Capabilities-analysis)
 
 
 
