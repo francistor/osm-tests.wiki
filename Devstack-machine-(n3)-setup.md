@@ -114,7 +114,7 @@ losetup -f /opt/stack/data/stack-volumes-lvmdriver-1-backing-file
 As post-installation tasks, edit the “public” network using the Openstack GUI and as `admin` user, to:
 * Make it “shared”
 * Name it “external”, for compatibility with the descriptors
-* Enable DHCP in the subnet
+* Enable DHCP in the subnet, **using 192.168.130.2 as the default gateway**
 
 Notice that the auth_url (identity service) is different from the one in microstack, and looks like
 
