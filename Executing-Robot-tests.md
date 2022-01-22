@@ -125,7 +125,7 @@ robot -d reports -i <tag> testsuite/
 
 ### Version of yq
 
-May be necessary to change, in `ns_lib.robot`
+May be necessary to change, in `ns_lib.robot`, sentences like this one (applies to many of them)
 
 ```
 yq .operationState
