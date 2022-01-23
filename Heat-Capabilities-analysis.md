@@ -122,9 +122,11 @@ The number of instances can be updated. If it goes down, the server deleted is t
 
 After stack creation, if for instance the flavor of the manager instance is modified, and then an update command is issued, the instance is updated. No change in IP addressing happens.
 
-If an instance is marked as unhealthy using openstack stack resource mark unhealthy <stack-name> <resource-name>, it is recreated. There are two issues here, to be investigated further:
+If an instance is marked as unhealthy using `Openstack stack resource mark unhealthy <stack-name> <resource-name>`, it is recreated. There are two issues here, to be investigated further:
 * If the instance has a persistent volume, the update fails for the reason described above.
-* There does not seem to be a way to mark unhealthy only one instance in a` ResourceGroup`.
+* There does not seem to be a way to mark unhealthy only one instance in a `ResourceGroup`.
+
+If an instance is re-created (possibly after being marked unhealthy and the stack updated), an another resource uses a get_attr (or may be get_resource) for that instance, the dependent resource is also re-created.
 
 ### A few tricks to take into account
 
@@ -148,7 +150,7 @@ data-subnetwork:
 
 ## Full template
 ```
-# Use get_resource for dependencies! Otherwise extrange errors may happen
+# Use get_resource for dependencies! Otherwise estrange errors may happen
 
 heat_template_version: 2018-08-31 
 
