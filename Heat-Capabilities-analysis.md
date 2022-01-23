@@ -130,7 +130,7 @@ If an instance is re-created (possibly after being marked unhealthy and the stac
 
 ### A few tricks to take into account
 
-When one resource refers to another resource, instead of the name it is better to use `{get_resource: ...}`. The reference to the name seems to work at first glance (the instantiation proceeds), but later strange errors may easily happen, reporting that some id does not exist. For instance, the following snippet shows the part where a sub-network referencing a network are created.
+When one resource refers to another resource, instead of the name it is better to use `{get_resource: ...}`. The reference to the name seems to work at first glance (the instantiation proceeds), but later strange errors may easily happen, reporting that some id does not exist. For instance, the following snippet shows the part where a sub-network referencing a network are created. Curiously enough, the `depends_on` attribute does not have this effect.
 
 ```
 data-network:
