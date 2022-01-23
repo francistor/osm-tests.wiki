@@ -22,6 +22,104 @@ openstack stack output show my-stack instance_ip_addr
 
 ## Experimentation template
 
+### Booting from a volume
+
+First, the volume is created
+```
+bootable-volume:
+  type: OS::Cinder::Volume
+  properties:
+    size: 5
+    image: ubuntu18.04
+    name: bootable-volume
+```
+
+Then, the server is created with a property called block_device_mapping.
+
+```
+block_device_mapping:
+- device_name: vda
+  volume_id:  { get_resource: bootable-volume }
+  delete_on_termination: false
+```
+
+The problem here is that when doing an update of the server that requires re-creating it, since it first creates the new instance and then it deletes the old one, the whole operation fails because the volume is in use. The workaround is to delete the server instance manually, for example doing a first update of the template without that resource.
+
+### Day-0 management scripts
+
+Boot time management scripts may be introduced with a syntax as shown below. In the following snippet a user_data element with `str_replace` is used, so that the contents of the script may be changed with the IP address of another server, which is retrieved using a `get_attr` intrinsic function.
+
+```
+properties:
+  [...]
+  user_data:
+    str_replace:
+      template: |
+        #!/bin/bash
+        echo "$manager_ip" | cat > init.txt
+      params:
+        $manager_ip: { get_attr: [manager-instance, networks, external, 1] }
+```
+
+### Waiting and getting output from the initialization scripts
+
+The key elements to use here are, first, the wait_handle, that may be retrieved as an attribute and has a curl_cli property with the code that may be embedded in the script for signalling the condition and passing data
+
+```
+wait_handle:
+  type: OS::Heat::WaitConditionHandle
+
+user_data:
+  str_replace:
+    template: |
+      #!/bin/bash
+      echo "$STARTING" | cat > init.txt
+      wc_notify --data-binary '{"status": "SUCCESS", "reason": "signal3", "data": "identifier00"}' >> init.txt
+      echo "changed"
+      echo "$FINISHED" | cat >> init.txt
+    params:
+      $STARTING: starting
+      $FINISHED: finished
+      wc_notify: { get_attr: [wait_handle, curl_cli] }
+```
+
+This code will wait for the notification to happen (notice the count attribute, if needed to wait for more than one)
+
+```
+wait_condition:
+  type: OS::Heat::WaitCondition
+  properties:
+    handle: {get_resource: wait_handle}
+    count: 1
+    timeout: 300
+```
+
+And the result of the notification can be retrieved with the following code. There is the issue that the format is a JSON, instead of a clean single string (TODO). Here it is used as output, but could be used by another script. There is another limitation, related to the fact that the instance in which the script is running requires access to the identity API endopoint, which may be a security issue.
+
+```
+outputs:
+[...]
+  wc_data:
+    value: { get_attr: [wait_condition, data] }
+```
+
+### A few tricks to take into account
+
+When one resource refers to another resource, instead of the name it is better to use `{get_resource: ...}`. The reference to the name seems to work at first glance (the instantiation proceeds), but later strange errors may easily happen, reporting that some id does not exist. For instance, the following snippet shows the part where a subnetwork referencing a network are created.
+
+```
+data-network:
+  type: OS::Neutron::Net
+  properties:
+    name: data-network
+    
+data-subnetwork:
+  type: OS::Neutron::Subnet
+  depends_on: data-network
+  properties:
+    name: data-subnetwork
+    cidr: 10.0.10.0/24
+    network: { get_resource: data-network }
 ```
 # Use get_resource for dependencies! Otherwise extrange errors may happen
 
