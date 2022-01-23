@@ -103,9 +103,32 @@ outputs:
     value: { get_attr: [wait_condition, data] }
 ```
 
+### Creating a server farm
+
+The number of instances can be updated. If it goes down, the server deleted is the last one created
+```
+  data-instances:
+    type: OS::Heat::ResourceGroup
+    depends_on: manager-instance
+    properties:
+      count: 1
+      resource_def:
+        type: OS::Nova::Server
+        properties:
+          [...]
+```
+
+### Updates
+
+After stack creation, if for instance the flavor of the manager instance is modified, and then an update command is issued, the instance is updated. No change in IP addressing happens.
+
+If an instance is marked as unhealthy using openstack stack resource mark unhealthy <stack-name> <resource-name>, it is recreated. There are two issues here, to be investigated further:
+* If the instance has a persistent volume, the update fails for the reason described above.
+* There does not seem to be a way to mark unhealthy only one instance in a` ResourceGroup`.
+
 ### A few tricks to take into account
 
-When one resource refers to another resource, instead of the name it is better to use `{get_resource: ...}`. The reference to the name seems to work at first glance (the instantiation proceeds), but later strange errors may easily happen, reporting that some id does not exist. For instance, the following snippet shows the part where a subnetwork referencing a network are created.
+When one resource refers to another resource, instead of the name it is better to use `{get_resource: ...}`. The reference to the name seems to work at first glance (the instantiation proceeds), but later strange errors may easily happen, reporting that some id does not exist. For instance, the following snippet shows the part where a sub-network referencing a network are created.
 
 ```
 data-network:
@@ -120,6 +143,10 @@ data-subnetwork:
     name: data-subnetwork
     cidr: 10.0.10.0/24
     network: { get_resource: data-network }
+```
+
+
+## Full template
 ```
 # Use get_resource for dependencies! Otherwise extrange errors may happen
 
