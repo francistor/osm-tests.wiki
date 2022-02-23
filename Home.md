@@ -24,6 +24,7 @@
 ## Testing
 * [Executing robot tests](https://github.com/francistor/osm-tests/wiki/Executing-Robot-tests)
 * [Execution environment for SNMP](https://github.com/francistor/osm-tests/wiki/Execution-environment-for-SNMP)
+* [Version migration tests](https://github.com/francistor/osm-tests/wiki/Version-migration-tests)
 
 ## Development
 * [OSM Development](https://github.com/francistor/osm-tests/wiki/OSM-Development)
