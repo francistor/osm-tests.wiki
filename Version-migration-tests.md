@@ -14,3 +14,21 @@ Get Ns Id
 ```
 
 ## Tag tests with `prepare`, `verify` and `cleanup`
+
+And add this keyword, typically before "Get Vnf Id", which requires the ns_id
+
+```
+Get Ns Id
+    [Tags]   verify
+    ${id}=   Get Ns Id   ${ns_name}
+    Set Suite Variable   ${ns_id}   ${id}
+```
+
+The output to ns_id in the keyword instantiating the service under test can be deleted (comment in the following snippet)
+
+```
+Instantiate Scaling Network Service
+    [Tags]   prepare
+    ${id}=  Create Network Service  ${nsd_name}  %{VIM_TARGET}  ${ns_name}  ${ns_config}  ${publickey}
+    # Set Suite Variable  ${ns_id}  ${id}
+```
