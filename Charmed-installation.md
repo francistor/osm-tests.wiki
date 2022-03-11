@@ -29,6 +29,12 @@ sudo lxc image list
 sudo lxc image alias create juju/bionic/amd64 <fingerprint>
 ```
 
+## Getting the kubeconfig file for microk8s
+
+```
+microk8s config
+```
+
 
 
 # Deprecated
