@@ -1,3 +1,38 @@
+
+# Charmed OSM Release 9
+
+## Tweaking the configuration
+
+Set OSM_HOSTNAME to `nbi.192.168.122.202.nip.io:443`
+
+In order for the robot tests to execute properly, set in envfile.rc (`tests/robot-systest` directory)
+
+```
+export PROMETHEUS_HOSTNAME=prometheus.192.168.122.202.nip.io
+export PROMETHEUS_PORT=80
+```
+
+Notice that those variables are referenced in resources/common_helpers.py
+
+## Configuring the image
+
+If Juju reports errors "Not found" when retrieving an image, use this
+
+```
+# Download the image forcing the creation of a container
+# From one of the nodes of the LXD container
+sudo lxc launch ubuntu:bionic test
+sudo lxc stop test
+sudo lxc delete test
+sudo lxc image list
+# Get the <fingerprint> from the previos command 
+sudo lxc image alias create juju/bionic/amd64 <fingerprint>
+```
+
+
+
+# Deprecated
+
 ## Installation caveats
 
 The current user is added to the microk8s group, but it does not take effect in the current session, and the process fails.
