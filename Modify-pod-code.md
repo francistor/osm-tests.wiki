@@ -11,6 +11,6 @@ spec:
   template:
     spec:
       containers:
-      - args: [ "while true; do sleep 30; done;" ]
+      - args: [ "while true; do sleep 30; done" ]
         command: ["/bin/bash", "-c", "--"]
 ```
