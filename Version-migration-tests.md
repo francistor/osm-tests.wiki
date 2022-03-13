@@ -152,5 +152,29 @@ Disabling ingress. Remove the ".kubectl" part in the below commands
 ```
 microk8s.kubectl disable ingress
 microk8s.kubectl enable ingress
+```
+
+`juju upgrade-controllers` just starts the process. Check when it ends.
+
+juju status on network service model shows error
 
 ```
+juju status
+Model                                 Controller  Cloud/Region       Version  SLA          Timestamp
+7c083048-f07c-44b5-ab5b-6f07d052e8b1  osm-vca     lxd-cloud/default  2.9.26   unsupported  12:55:51Z
+
+App                    Version  Status   Scale  Charm            Store  Channel  Rev  OS      Message
+app-vnf-5297a48d9a-z0           blocked      1  simple-ha-proxy  local  stable     1  ubuntu  Invalid SSH credentials.
+app-vnf-c8ab9f1d1a-z0           blocked      1  simple-ha-proxy  local  stable     0  ubuntu  Invalid SSH credentials.
+
+Unit                      Workload  Agent  Machine  Public address  Ports  Message
+app-vnf-5297a48d9a-z0/0*  blocked   idle   1        10.233.45.191          Invalid SSH credentials.
+app-vnf-c8ab9f1d1a-z0/0*  blocked   idle   0        10.233.45.201          Invalid SSH credentials.
+
+Machine  State    DNS            Inst id        Series  AZ  Message
+0        started  10.233.45.201  juju-7e3d6e-0  bionic      Running
+1        started  10.233.45.191  juju-7e3d6e-1  bionic      Running
+
+```
+
+
