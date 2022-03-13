@@ -181,6 +181,10 @@ The old ingress version was installed (0.33). I had to disable and enable again 
 
 The ingresses had no ingressClassName. I had to add spec.ingressClassName: public
 
+After the migration, lcm shows the following error continuously
 
+```
+Group Coordinator Request failed: [Error 15] CoordinatorNotAvailableError
+```
 
 
