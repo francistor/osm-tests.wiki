@@ -177,4 +177,10 @@ Machine  State    DNS            Inst id        Series  AZ  Message
 
 ```
 
+The old ingress version was installed. I had to disable and enable again "ingress" in microk8s
+
+The ingresses had no ingressClassName. I had to add spec.ingressClassName: public
+
+
+
 
