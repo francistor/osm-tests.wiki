@@ -187,4 +187,7 @@ After the migration, lcm shows the following error continuously
 Group Coordinator Request failed: [Error 15] CoordinatorNotAvailableError
 ```
 
+The proxy charms are in blocked state and showing `invalid SSH credentials `error.
+
+
 
