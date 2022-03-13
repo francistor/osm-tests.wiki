@@ -146,3 +146,11 @@ unit-mongodb-k8s-1:
 ```
 
 When executing `microk8s.kubectl delete namespaces osm`, error because it was already destroyed.
+
+Disabling ingress. Remove the ".kubectl" part in the below commands
+
+```
+microk8s.kubectl disable ingress
+microk8s.kubectl enable ingress
+
+```
