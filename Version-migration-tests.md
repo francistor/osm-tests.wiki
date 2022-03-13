@@ -73,5 +73,74 @@ unit-mongodb-k8s-1:
     completed: 2022-03-13 12:25:33 +0000 UTC
     enqueued: 2022-03-13 12:25:12 +0000 UTC
     started: 2022-03-13 12:25:14 +0000 UTC
+```
+
+Correct run
+
+```
+uju run-action $mongodb_unit backup --wait -m osm
+unit-mongodb-k8s-1:
+  UnitId: mongodb-k8s/1
+  id: "6"
+  results:
+    Stderr: "2022-03-13T12:27:53.485+0000\twriting admin.system.version to archive
+      '/data/backup.archive'\n2022-03-13T12:27:53.488+0000\tdone dumping admin.system.version
+      (1 document)\n2022-03-13T12:27:53.488+0000\twriting files.fs.chunks to archive
+      '/data/backup.archive'\n2022-03-13T12:27:53.488+0000\twriting files.fs.files
+      to archive '/data/backup.archive'\n2022-03-13T12:27:53.496+0000\twriting osm.admin
+      to archive '/data/backup.archive'\n2022-03-13T12:27:53.496+0000\twriting osm.ro_tasks
+      to archive '/data/backup.archive'\n2022-03-13T12:27:53.500+0000\tdone dumping
+      osm.admin (3 documents)\n2022-03-13T12:27:53.500+0000\twriting osm.vnfrs to
+      archive '/data/backup.archive'\n2022-03-13T12:27:53.506+0000\tdone dumping osm.ro_tasks
+      (9 documents)\n2022-03-13T12:27:53.506+0000\twriting osm.k8sclusters to archive
+      '/data/backup.archive'\n2022-03-13T12:27:58.393+0000\tdone dumping files.fs.files
+      (589 documents)\n2022-03-13T12:27:58.393+0000\twriting osm.vnfds to archive
+      '/data/backup.archive'\n2022-03-13T12:27:58.398+0000\tdone dumping osm.vnfrs
+      (3 documents)\n2022-03-13T12:27:58.398+0000\twriting osm.nsrs to archive '/data/backup.archive'\n2022-03-13T12:28:00.332+0000\t[........................]
+      \ files.fs.chunks  0/1272  (0.0%)\n2022-03-13T12:28:00.332+0000\t[........................]
+      \ osm.k8sclusters     0/2  (0.0%)\n2022-03-13T12:28:00.332+0000\t\n2022-03-13T12:28:00.332+0000\t[########################]
+      \ osm.k8sclusters  2/2  (100.0%)\n2022-03-13T12:28:00.332+0000\tdone dumping
+      osm.k8sclusters (2 documents)\n2022-03-13T12:28:00.332+0000\twriting osm.nsds
+      to archive '/data/backup.archive'\n2022-03-13T12:28:17.465+0000\t[........................]
+      \ files.fs.chunks  0/1272  (0.0%)\n2022-03-13T12:28:17.474+0000\tdone dumping
+      osm.nsds (2 documents)\n2022-03-13T12:28:17.474+0000\twriting osm.nslcmops to
+      archive '/data/backup.archive'\n2022-03-13T12:28:17.474+0000\tdone dumping osm.nsrs
+      (2 documents)\n2022-03-13T12:28:17.474+0000\twriting osm.ro_nsrs to archive
+      '/data/backup.archive'\n2022-03-13T12:28:18.217+0000\t[........................]
+      \ files.fs.chunks  0/1272  (0.0%)\n2022-03-13T12:28:18.218+0000\t[........................]
+      \       osm.vnfds     0/2  (0.0%)\n2022-03-13T12:28:18.218+0000\t\n2022-03-13T12:28:18.218+0000\t[########################]
+      \ osm.vnfds  2/2  (100.0%)\n2022-03-13T12:28:18.218+0000\tdone dumping osm.vnfds
+      (2 documents)\n2022-03-13T12:28:18.218+0000\twriting osm.vim_accounts to archive
+      '/data/backup.archive'\n2022-03-13T12:28:22.322+0000\t[........................]
+      \ files.fs.chunks  4/1272  (0.3%)\n2022-03-13T12:28:22.464+0000\tdone dumping
+      osm.vim_accounts (2 documents)\n2022-03-13T12:28:22.464+0000\twriting osm.alarms
+      to archive '/data/backup.archive'\n2022-03-13T12:28:24.680+0000\tdone dumping
+      osm.ro_nsrs (2 documents)\n2022-03-13T12:28:24.680+0000\t[........................]
+      \ files.fs.chunks  36/1272  (2.8%)\n2022-03-13T12:28:24.681+0000\tdone dumping
+      osm.nslcmops (2 documents)\n2022-03-13T12:28:24.689+0000\tdone dumping osm.alarms
+      (0 documents)\n2022-03-13T12:28:26.477+0000\t[####....................]  files.fs.chunks
+      \ 213/1272  (16.7%)\n2022-03-13T12:28:29.477+0000\t[####....................]
+      \ files.fs.chunks  213/1272  (16.7%)\n2022-03-13T12:28:32.477+0000\t[####....................]
+      \ files.fs.chunks  213/1272  (16.7%)\n2022-03-13T12:28:35.477+0000\t[######..................]
+      \ files.fs.chunks  351/1272  (27.6%)\n2022-03-13T12:28:38.477+0000\t[#######.................]
+      \ files.fs.chunks  421/1272  (33.1%)\n2022-03-13T12:28:41.477+0000\t[#######.................]
+      \ files.fs.chunks  421/1272  (33.1%)\n2022-03-13T12:28:44.478+0000\t[#######.................]
+      \ files.fs.chunks  421/1272  (33.1%)\n2022-03-13T12:28:47.477+0000\t[###########.............]
+      \ files.fs.chunks  605/1272  (47.6%)\n2022-03-13T12:28:50.477+0000\t[############............]
+      \ files.fs.chunks  641/1272  (50.4%)\n2022-03-13T12:28:53.477+0000\t[############............]
+      \ files.fs.chunks  657/1272  (51.7%)\n2022-03-13T12:28:56.477+0000\t[#####################...]
+      \ files.fs.chunks  1129/1272  (88.8%)\n2022-03-13T12:28:56.649+0000\t[########################]
+      \ files.fs.chunks  1272/1272  (100.0%)\n2022-03-13T12:28:56.684+0000\tdone dumping
+      files.fs.chunks (1272 documents)\n"
+    copy:
+      cmd: kubectl cp osm/mongodb-k8s-0:/data/backup.archive backup.archive
+    restore:
+      cmd: kubectl cp backup.archive osm/mongodb-k8s-0:/data/backup.archive
+      juju: juju run-action mongodb-k8s/1 restore --wait
+  status: completed
+  timing:
+    completed: 2022-03-13 12:28:57 +0000 UTC
+    enqueued: 2022-03-13 12:27:51 +0000 UTC
+    started: 2022-03-13 12:27:53 +0000 UTC
 
 ```
