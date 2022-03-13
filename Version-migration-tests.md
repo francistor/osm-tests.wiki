@@ -144,3 +144,5 @@ unit-mongodb-k8s-1:
     started: 2022-03-13 12:27:53 +0000 UTC
 
 ```
+
+When executing `microk8s.kubectl delete namespaces osm`, error because it was already destroyed.
