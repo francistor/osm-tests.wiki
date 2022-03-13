@@ -45,7 +45,7 @@ mariadb_pod=$(microk8s.kubectl get pod -n osm | grep -i mariadb | tail -1 | awk 
 microk8s.kubectl cp osm/$maridb_pod:/var/lib/mysql/backup.sql.gz backup.sql.gz
 ```
 
-mongodb backup error
+mongodb backup error (but not apparent, file was generated anyway)
 
 ```
 juju run-action $mongodb_unit backup --wait -m osm
