@@ -37,6 +37,13 @@ Instantiate Scaling Network Service
 
 # Migration of charmed osm
 
+Initial installation failed because the service mongodb-k8s-endpoints was not up. This solved the issue
+
+```
+juju scale application mongodb-k8s 0
+juju scale application mongodb-k8s 1
+```
+
 missing "a" in maria
 
 ```
