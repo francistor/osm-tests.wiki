@@ -196,5 +196,8 @@ Group Coordinator Request failed: [Error 15] CoordinatorNotAvailableError
 
 The proxy charms are in blocked state and showing `invalid SSH credentials `error.
 
+kube-system                        tiller-deploy-575fcb6dfd-2kssz                0/1     ImagePullBackOff   0          125m
+
+
 
 
