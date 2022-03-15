@@ -3,6 +3,9 @@
 Install RobotFramework, dependencies and add-ons
 
 ```
+# If pip not installed
+sudo apt install python3-pip
+
 sudo -H python3 -m pip install --ignore-installed haikunator requests robotframework robotframework-seleniumlibrary robotframework-requests robotframework-SSHLibrary robotframework-jsonlibrary progressbar pathlib testresources
 
 # This one is needed for the Dialogs Robot library
