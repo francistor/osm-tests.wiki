@@ -25,7 +25,7 @@ sudo lxc launch ubuntu:bionic test
 sudo lxc stop test
 sudo lxc delete test
 sudo lxc image list
-# Get the <fingerprint> from the previos command 
+# Get the <fingerprint> from the previous command 
 sudo lxc image alias create juju/bionic/amd64 <fingerprint>
 ```
 
