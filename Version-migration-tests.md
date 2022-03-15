@@ -161,6 +161,8 @@ microk8s.kubectl disable ingress
 microk8s.kubectl enable ingress
 ```
 
+In this stage the ingress controller is still in the 0.33 version
+
 `juju upgrade-controllers` just starts the process. Check when it ends.
 
 juju status on network service model shows error
