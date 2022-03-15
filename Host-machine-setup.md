@@ -150,7 +150,7 @@ Insert the following lines in /etc/hosts. The same will be done later in the cre
 
 ```
 # Ubuntu 18.04 pre-requirements
-sudo apt-get install python3-pip libcurl4-openssl-dev libssl-dev
+sudo apt-get install python3-pip libcurl4-openssl-dev libssl-dev pycurl jinja2 python-magic verboselogs
 
 # Install OSM Information model
 sudo -H python3 -m pip install git+https://osm.etsi.org/gerrit/osm/IM --upgrade
