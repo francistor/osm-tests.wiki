@@ -177,6 +177,8 @@ I had to disable and enable again "ingress" in microk8s. After that
 image: k8s.gcr.io/ingress-nginx/controller:v1.1.0
 
 
+The following is ok with the last test -->
+
 The ingresses had no ingressClassName. I had to add spec.ingressClassName: public
 
 After the migration, lcm shows the following error continuously
