@@ -31,10 +31,41 @@ Clone the repository. For instance, for RO
 git clone https://osm.etsi.org/gerrit/osm/RO.git 
 ```
 
+Set the username and email
+```
+git config --local user.name rodriguezgar
+git config --local user.email frodriguezg@indra.es
+```
+
 Install the hook for commit message
 ```
 curl -Lo RO/.git/hooks/commit-msg http://osm.etsi.org/gerrit/tools/hooks/commit-msg 
 chmod u+x RO/.git/hooks/commit-msg
+```
+Add and commit, with signature and message stating what bug was corrected or feature implemented
+
+```
+git add <file>
+git commit -s -m "Bug 2 fixed!!"  
+```
+
+In case there have been other changes
+
+```
+git pull --rebase
+```
+
+Push to Gerrit
+
+```
+git push origin HEAD:refs/for/master
+```
+
+Ammend
+
+```
+git add .
+git commit --amend
 ```
 
 
