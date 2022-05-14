@@ -17,8 +17,7 @@
 * [Inspecting database contents](https://github.com/francistor/osm-tests/wiki/Inspecting-database-contents)
 * [Enter LXC containers](https://github.com/francistor/osm-tests/wiki/Enter-into-LXC-containers)
 * [Redirect Ports](https://github.com/francistor/osm-tests/wiki/Redirect-ports)
-* [Modify pod code](https://github.com/francistor/osm-tests/wiki/Modify-pod-code)
-* [Juju in OSM](https://github.com/francistor/osm-tests/wiki/Juju-in-OSM)
+* [Juju in* [Modify pod code](https://github.com/francistor/osm-tests/wiki/Modify-pod-code) OSM](https://github.com/francistor/osm-tests/wiki/Juju-in-OSM)
 * [Executing a comand in the namespace of a pod](https://github.com/francistor/osm-tests/wiki/Executing-a-command-in-the-namespace-of-a-pod)
 
 ## Testing
@@ -29,6 +28,7 @@
 ## Development
 * [OSM Development](https://github.com/francistor/osm-tests/wiki/OSM-Development)
 * [Improvements in mon](https://github.com/francistor/osm-tests/wiki/Improvements-in-MON)
+* [Modify pod code](https://github.com/francistor/osm-tests/wiki/Modify-pod-code)
 
 ## Openstack
 * [Gnocchi](https://github.com/francistor/osm-tests/wiki/Gnocchi)
