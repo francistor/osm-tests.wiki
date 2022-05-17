@@ -72,67 +72,49 @@ git commit --amend
 
 ## Cherry pick
 
+Get the latest version in a clean git repository, in which the user.name and user.email have been configured and the message-hook installed
 
-Los cherry picks los hago desde mi PC, con git bash.
+Get the change that will be cherry-picked
 
- 
+```
+> git log --oneline|head -5
+0dd83fd Bug 2029 mempage-size is ignored
+e5d7842 Logging traceback for key injection error in robot tests
+247cc43 Fixes bug 2026 : Persistent volumes to be created in the same AZ as the VM that will use them.
+79ac6df Fix Bug 2022: RO updating VIM details with null info when VM is in error state
+285185e Fixing Black and Flake8 errors in RO master
+```
 
--          Te bajas la versión actual de master que ya incluye tu cambio y obtienes el id del cambio
+Checkout the target branch
 
- 
+```
+git checkout v11.0
+```
 
-garomero@11LAP1GJWFK3 MINGW64 /c/proyectos/REPOS/NBI (master)
+Do the cherry pick
 
-$ git log --oneline | head -5
+```
+> git cherry-pick 0dd83fd
+Auto-merging RO-VIM-openstack/osm_rovim_openstack/vimconn_openstack.py
+[v11.0 1a0e2c8] Bug 2029 mempage-size is ignored
+ Date: Sun May 15 00:42:45 2022 +0200
+ 2 files changed, 40 insertions(+)
+ create mode 100644 releasenotes/notes/fix_bug_2029-bd1593d45e9c885b.yaml
+```
 
-81b30e9 Bug 1989 Do not use trailing / for directory
+Check that the change has been applied
 
-cee2ebf Feature 10908: NBI Revisions
+```
+> git log --oneline --decorate | head -5
+1a0e2c8 (HEAD -> v11.0) Bug 2029 mempage-size is ignored
+5cd8b18 (origin/v11.0) Logging traceback for key injection error in robot tests
+c643920 Fixes bug 2026 : Persistent volumes to be created in the same AZ as the VM that will use them.
+0bd5b30 Fix Bug 1911 Root disk cannot be a Persistent Volume
 
-9fb3271 Fix bug 1961 to allow IPv6 addresses besides IPv4 as instantiation param
+```
 
-03fb584 Feature 10906: Support for Anti-Affinity groups
+Push
 
-c2ee2fc Bug 1926: Update version of Six
-
- 
-
--          Cambias a la rama que quieres (ej. V11.0) y haces el cherry-pick. Parece no tendrás conflictos que resolver:
-
- 
-
-$ git checkout v11.0
-
-$ git cherry-pick 9fb3271
-
-[v11.0 31b7be2] Fix bug 1961 to allow IPv6 addresses besides IPv4 as instantiation param
-
-Author: garciadeblas <gerardo.garciadeblas@telefonica.com>
-
-Date: Mon Apr 4 16:33:59 2022 +0200
-
-1 file changed, 4 insertions(+), 4 deletions(-)
-
- 
-
- 
-
--          Compruebas que tu cambio está por encima del remoto:
-
- 
-
-$ git log --oneline --decorate | head -5
-
-31b7be2 (HEAD -> v11.0) Fix bug 1961 to allow IPv6 addresses besides IPv4 as instantiation param
-
-a82cae9 (origin/v11.0) Feature 10906: Support for Anti-Affinity groups
-
-be09618 (tag: v11.0.2) Bug 1872 fix - Helm based KNF cannot be instantiated if values files contains a label with special characters '.'
-
-dd22f64 (tag: v11.0.1) Bug 1844: LTS Support
-
-15c01a0 Fix bug 1816 to support IPv6 schema for PDU IP address
-
- 
-
--          Finalmente subes los cambios: git push origin HEAD:refs/for/v11.0
+```
+git push origin HEAD:refs/for/v11.0
+```
