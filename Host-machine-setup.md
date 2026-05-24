@@ -98,7 +98,7 @@ virsh net-dumpxml provider-net
 </network>
 
 ```
-To create the network as pesristent from the xml, use `net-define <xml file>'. Use also 'net-autostart <network-name>' to start after booting the computer.
+To create the network as persistent from the xml, use `net-define <xml file>'. Use also 'net-autostart <network-name>' to start after booting the computer.
 
 To make changes in the network definitions use `net-edit <network-name>`. Then, to restart `net-destroy <network-name>` and `net-start <network-name>`.  
 
